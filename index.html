@@ -1,0 +1,24 @@
+
+<html>
+<head>
+    <title>Automation Tool</title>
+</head>
+<body>
+    <h2>GitHub Hosted Automation Tool</h2>
+    <button onclick="runAutomation()">Run Script</button>
+
+    <pre id="output"></pre>
+
+    <script>
+        function runAutomation() {
+            fetch("http://127.0.0.1:5000/run")
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("output").innerText =
+                "System Name: " + data.system + "\n" +
+                "Current Time: " + data.time;
+            });
+        }
+    </script>
+</body>
+</html>
